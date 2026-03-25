@@ -57,8 +57,11 @@ export default function Hero() {
       </div>
       <div className="photo-card">
         <img
-          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+          src="/images/nikhil-profile.jpeg"
           alt="Nikhil Fredricks"
+          width={400}
+          height={400}
+          className="photo-image"
         />
         <div className="photo-overlay">
           <div className="photo-name">Nikhil Fredricks</div>
