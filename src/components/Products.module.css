@@ -1,0 +1,375 @@
+.sectionTitle {
+  font-family: "DM Serif Display", serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.sectionSub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+/* Mutual Funds */
+.mfCategories {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.mfCat {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mfCat:hover {
+  border-color: var(--brand);
+}
+
+.mfCat.active {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+.mfGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mfCard {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.mfTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.mfBadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--subtle);
+  color: var(--text);
+}
+
+.mfBadge.equity {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.mfBadge.elss {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.mfBadge.debt {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.mfBadge.hybrid {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.mfRisk {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.mfRisk.low {
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+
+.mfRisk.medium {
+  background: #fff9c4;
+  color: #f57f17;
+}
+
+.mfName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.mfReturns {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.mfRetItem {
+  flex: 1;
+  text-align: center;
+}
+
+.mfRetVal {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mfRetVal.green {
+  color: var(--brand);
+}
+
+.mfRetLbl {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.mfTagRow {
+  font-size: 12px;
+  color: var(--brand);
+  margin-bottom: 0.75rem;
+}
+
+.mfInvestBtn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 8px 12px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.mfInvestBtn:hover {
+  background: var(--brand-dark);
+}
+
+/* Bonds */
+.asperoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.asperoPowered {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.asperoBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.bondWhy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.bondWhyItem {
+  display: flex;
+  gap: 12px;
+}
+
+.bondWhyIcon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.bondWhyTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.bondWhySub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.bondGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bondCard {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.bondTopRow {
+  margin-bottom: 0.75rem;
+}
+
+.bondIssuerWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bondAbbr {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.bondIssuer {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.bondTags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.bondRating {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: white;
+}
+
+.bondRating.aaa {
+  background: #1b5e20;
+}
+
+.bondRating.aa {
+  background: #f57f17;
+}
+
+.bondRating.a {
+  background: #e64a19;
+}
+
+.bondTypeTag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--subtle);
+  color: var(--muted);
+}
+
+.bondMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.bondMetric {
+  font-size: 11px;
+}
+
+.bondMetricVal {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.bondMetricLbl {
+  color: var(--muted);
+}
+
+.bondCta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 8px 12px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.bondCta:hover {
+  background: var(--brand-dark);
+}
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 0.5px solid var(--border);
+}
+
+@media (max-width: 620px) {
+  .mfGrid,
+  .bondGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .asperoHeader {
+    flex-direction: column;
+  }
+}

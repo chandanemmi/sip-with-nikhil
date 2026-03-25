@@ -1,0 +1,149 @@
+.sectionTitle {
+  font-family: "DM Serif Display", serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.sectionSub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+.calcNav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.calcNavBtn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calcNavBtn:hover {
+  border-color: var(--brand);
+}
+
+.calcNavBtn.active {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+.calcPanel {
+  display: block;
+}
+
+.calcCard {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.calcTitle {
+  font-size: 18px;
+  font-family: "DM Serif Display", serif;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.calcDesc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.sliderRow {
+  margin-bottom: 1.25rem;
+}
+
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.sliderLabel span:first-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sliderVal {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 0.5px solid var(--border);
+}
+
+.resCard {
+  background: var(--subtle);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.resLabel {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.resValue {
+  font-size: 19px;
+  font-family: "DM Serif Display", serif;
+  color: var(--text);
+}
+
+.resValue.green {
+  color: var(--brand);
+}
+
+.resValue.red {
+  color: var(--ab-red);
+}
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--border);
+}
+/* Add these new styles to your existing Calculator.module.css */
+
+.results2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.results4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 620px) {
+  .results,
+  .results2,
+  .results4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
