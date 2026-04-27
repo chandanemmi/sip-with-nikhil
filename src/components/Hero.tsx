@@ -46,11 +46,11 @@ export default function Hero() {
         </div>
         <div className="hero-stats">
           <div>
-            <div className="stat-num">19+</div>
+            <div className="stat-num">21</div>
             <div className="stat-lbl">Happy Clients</div>
           </div>
           <div>
-            <div className="stat-num">₹14.5 Lakhs</div>
+            <div className="stat-num">₹20 Lakhs</div>
             <div className="stat-lbl">AUM Managed</div>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function Hero() {
         />
         <div className="photo-overlay">
           <div className="photo-name">Nikhil Fredricks</div>
-          <div className="photo-arn">ARN: 123456</div>
+          <div className="photo-arn">ARN-315319 · AMFI Registered</div>
         </div>
       </div>
     </div>
