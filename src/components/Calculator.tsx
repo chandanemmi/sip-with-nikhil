@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from "react";
 import styles from "./Calculator.module.css";
+import TaxInputBox from "./common/TaxInputBox";
+import TaxNoteBox from "./common/TaxNoteBox";
 
 // ─────────────────────────────────────────────
 //  FORMATTERS
@@ -374,11 +376,36 @@ const DonutChart = ({ segments }) => {
 // ─────────────────────────────────────────────
 //  INDIVIDUAL CALCULATORS
 // ─────────────────────────────────────────────
-const SIPCalc = () => {
+const SIPCalc = ({ expenseRatio, ltcgTax }) => {
   const [amt, setAmt] = useState(5000);
   const [rate, setRate] = useState(12);
   const [yrs, setYrs] = useState(10);
-  const r = useMemo(() => calcSIP(amt, rate, yrs), [amt, rate, yrs]);
+  const r = useMemo(() => {
+    const grossRate = rate - expenseRatio; // Adjust rate for Expense Ratio
+    const monthlyRate = grossRate / 100 / 12;
+    const n = yrs * 12;
+
+    // Future Value Calculation
+    const fv =
+      amt *
+      (((Math.pow(1 + monthlyRate, n) - 1) / monthlyRate) * (1 + monthlyRate));
+    const invested = amt * n;
+    const returns = fv - invested;
+
+    // Apply Taxes
+    const taxableReturns = returns > 0 ? returns : 0;
+    const ltcg = (ltcgTax / 100) * taxableReturns;
+    const netRate = rate - expenseRatio; // Net return rate after Expense Ratio
+
+    return {
+      fv: Math.round(fv - ltcg), // Final Value after Taxes
+      invested: Math.round(invested),
+      returns: Math.round(returns - ltcg), // Returns after Taxes
+      grossRate,
+      netRate,
+      ltcgTaxAmount: Math.round(ltcg),
+    };
+  }, [amt, rate, yrs, expenseRatio, , ltcgTax]);
   return (
     <>
       <SliderInput
@@ -409,28 +436,64 @@ const SIPCalc = () => {
         suffix=" yrs"
       />
       <div className={styles.results}>
-        <ResCard label="Invested" value={fmt(r.invested)} color="#000" />
-        <ResCard label="Est. Returns" value={fmt(r.returns)} color="#1D9E75" />
-        <ResCard label="Total Value" value={fmt(r.fv)} color="#1D9E75" />
+        <ResCard
+          label="Invested"
+          value={`₹${r.invested.toLocaleString("en-IN")}`}
+          color="#1D9E75"
+        />
+        <ResCard
+          label="Returns"
+          value={`₹${r.returns.toLocaleString("en-IN")}`}
+          color="#1D9E75"
+        />
+        <ResCard
+          label="Total Value"
+          value={`₹${r.fv.toLocaleString("en-IN")}`}
+          color="#1D9E75"
+        />
       </div>
+      <TaxNoteBox
+        expenseRatio={expenseRatio}
+        netReturn={r.netRate}
+        grossReturn={r.grossRate}
+        ltcgTax={ltcgTax}
+        finalValue={`₹${r.fv.toLocaleString("en-IN")}`}
+        taxAmount={`₹${r.ltcgTaxAmount.toLocaleString("en-IN")}`}
+      />
       <ProgressBar
         a={r.invested}
         b={r.returns}
         aLabel="Invested"
         bLabel="Returns"
       />
-      <Note>
-        *Estimated returns. Actual returns may vary. Subject to market risks.
-      </Note>
     </>
   );
 };
 
-const LumpCalc = () => {
+const LumpCalc = ({ expenseRatio, ltcgTax }) => {
   const [amt, setAmt] = useState(100000);
   const [rate, setRate] = useState(12);
   const [yrs, setYrs] = useState(10);
-  const r = useMemo(() => calcLump(amt, rate, yrs), [amt, rate, yrs]);
+  const r = useMemo(() => {
+    const grossRate = rate; // Gross return rate
+    const netRate = rate - expenseRatio; // Net return rate after Expense Ratio
+    const fv = amt * Math.pow(1 + netRate / 100, yrs);
+    const invested = amt;
+    const returns = fv - invested;
+
+    // Apply Taxes
+    const taxableReturns = returns > 0 ? returns : 0;
+    const ltcg = (ltcgTax / 100) * taxableReturns;
+
+    return {
+      fv: Math.round(fv - ltcg), // Final Value after Taxes
+      invested: Math.round(invested),
+      returns: Math.round(returns - ltcg), // Returns after Taxes
+      grossRate,
+      netRate,
+      ltcgTaxAmount: Math.round(ltcg),
+    };
+  }, [amt, rate, yrs, expenseRatio, ltcgTax]);
   return (
     <>
       <SliderInput
@@ -465,6 +528,14 @@ const LumpCalc = () => {
         <ResCard label="Est. Returns" value={fmt(r.returns)} color="#1D9E75" />
         <ResCard label="Total Value" value={fmt(r.fv)} color="#1D9E75" />
       </div>
+      <TaxNoteBox
+        expenseRatio={expenseRatio}
+        netReturn={r.netRate}
+        grossReturn={r.grossRate}
+        ltcgTax={ltcgTax}
+        finalValue={`₹${r.fv.toLocaleString("en-IN")}`}
+        taxAmount={`₹${r.ltcgTaxAmount.toLocaleString("en-IN")}`}
+      />
       <ProgressBar
         a={r.invested}
         b={r.returns}
@@ -475,15 +546,43 @@ const LumpCalc = () => {
   );
 };
 
-const StepupCalc = () => {
+const StepupCalc = ({ expenseRatio, ltcgTax }) => {
   const [amt, setAmt] = useState(5000);
   const [step, setStep] = useState(10);
   const [rate, setRate] = useState(12);
   const [yrs, setYrs] = useState(10);
-  const r = useMemo(
-    () => calcStepup(amt, step, rate, yrs),
-    [amt, step, rate, yrs]
-  );
+  const r = useMemo(() => {
+    const grossRate = rate; // Gross return rate
+    const netRate = rate - expenseRatio; // Net return rate after Expense Ratio
+    const mr = netRate / 100 / 12;
+    let fv = 0,
+      invested = 0,
+      cur = amt;
+
+    for (let y = 0; y < yrs; y++) {
+      for (let m = 0; m < 12; m++) {
+        fv = (fv + cur) * (1 + mr);
+        invested += cur;
+      }
+      cur *= 1 + step / 100;
+    }
+
+    const returns = fv - invested;
+
+    // Apply Taxes
+    const taxableReturns = returns > 0 ? returns : 0;
+    const ltcg = (ltcgTax / 100) * taxableReturns;
+
+    return {
+      fv: Math.round(fv - ltcg), // Final Value after Taxes
+      invested: Math.round(invested),
+      returns: Math.round(returns - ltcg), // Returns after Taxes
+      grossRate,
+      netRate,
+      ltcgTaxAmount: Math.round(ltcg),
+      finalSip: Math.round(cur / (1 + step / 100)),
+    };
+  }, [amt, step, rate, yrs, expenseRatio, ltcgTax]);
   return (
     <>
       <SliderInput
@@ -528,6 +627,14 @@ const StepupCalc = () => {
         <ResCard label="Total Value" value={fmt(r.fv)} color="#1D9E75" />
         <ResCard label="Final SIP" value={fmt(r.finalSip)} color="#000" />
       </div>
+      <TaxNoteBox
+        expenseRatio={expenseRatio}
+        netReturn={r.netRate}
+        grossReturn={r.grossRate}
+        ltcgTax={ltcgTax}
+        finalValue={`₹${r.fv.toLocaleString("en-IN")}`}
+        taxAmount={`₹${r.ltcgTaxAmount.toLocaleString("en-IN")}`}
+      />
       <ProgressBar
         a={r.invested}
         b={r.returns}
@@ -542,15 +649,38 @@ const StepupCalc = () => {
   );
 };
 
-const SWPCalc = () => {
+const SWPCalc = ({ expenseRatio, ltcgTax }) => {
   const [corpus, setCorpus] = useState(1000000);
   const [wd, setWd] = useState(10000);
   const [rate, setRate] = useState(8);
   const [yrs, setYrs] = useState(10);
-  const r = useMemo(
-    () => calcSWP(corpus, wd, rate, yrs),
-    [corpus, wd, rate, yrs]
-  );
+
+  const r = useMemo(() => {
+    const grossRate = rate; // Gross return rate
+    const netRate = rate - expenseRatio; // Net return rate after Expense Ratio
+    const mr = netRate / 100 / 12;
+    let c = corpus,
+      tot = 0;
+
+    for (let i = 0; i < yrs * 12; i++) {
+      c = c * (1 + mr) - wd;
+      tot += wd;
+      if (c <= 0) break;
+    }
+
+    const taxableReturns = tot > corpus ? tot - corpus : 0;
+    const ltcg = (ltcgTax / 100) * taxableReturns;
+
+    return {
+      totalWithdrawn: Math.round(tot - ltcg),
+      remaining: Math.max(0, Math.round(c)),
+      status: c > 0 ? "Corpus Active" : "Corpus Depleted",
+      grossRate,
+      netRate,
+      ltcgTaxAmount: Math.round(ltcg),
+    };
+  }, [corpus, wd, rate, yrs, expenseRatio, ltcgTax]);
+
   return (
     <>
       <SliderInput
@@ -606,6 +736,14 @@ const SWPCalc = () => {
           color={r.status === "Corpus Active" ? "#1D9E75" : "#ef4444"}
         />
       </div>
+      <TaxNoteBox
+        expenseRatio={expenseRatio}
+        netReturn={r.netRate}
+        grossReturn={r.grossRate}
+        ltcgTax={ltcgTax}
+        finalValue={`₹${r.totalWithdrawn.toLocaleString("en-IN")}`}
+        taxAmount={`₹${r.ltcgTaxAmount.toLocaleString("en-IN")}`}
+      />
     </>
   );
 };
@@ -2050,14 +2188,116 @@ export default function Calculator() {
   const [active, setActive] = useState("sip");
   const cfg = CALC_CONFIG[active];
   const Comp = cfg.component;
+  const [expenseRatio, setExpenseRatio] = useState(1.0);
+  const [ltcgTax, setLtcgTax] = useState(12.5);
+  const [amt, setAmt] = useState(5000); // Monthly SIP Amount
+  const [rate, setRate] = useState(12); // Expected Annual Returns
+  const [yrs, setYrs] = useState(10);
+  // Calculate SIP with Expense Ratio and Taxes
+  const results = useMemo(() => {
+    const grossRate = rate - expenseRatio; // Net rate after Expense Ratio
+    const monthlyRate = grossRate / 100 / 12;
+    const n = yrs * 12;
+
+    // Future Value Calculation
+    const fv =
+      amt *
+      (((Math.pow(1 + monthlyRate, n) - 1) / monthlyRate) * (1 + monthlyRate));
+    const invested = amt * n;
+    const returns = fv - invested;
+
+    // Apply Taxes
+    const taxableReturns = returns > 0 ? returns : 0;
+    const ltcg = (ltcgTax / 100) * taxableReturns;
+
+    return {
+      fv: Math.round(fv - ltcg), // Final Value after Taxes
+      invested: Math.round(invested),
+      returns: Math.round(returns - ltcg), // Returns after Taxes
+    };
+  }, [amt, rate, yrs, expenseRatio, ltcgTax]);
 
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Wealth Calculators</h2>
-      <p className={styles.sectionSub}>
-        Plan your investments, EMIs, retirement, goals and more — all in one
-        place.
-      </p>
+      <div className={styles.sectionHeader}>
+        <h2 className={styles.sectionTitle}>Financial Calculators</h2>
+        <p className={styles.sectionSub}>
+          Plan your investments, EMIs, retirement, goals and more — all in one
+          place.
+        </p>
+      </div>
+      {/* Global Tax & Expense Ratio Banner */}
+      <div className={styles.globalBanner}>
+        <div className={styles.globalBannerContent}>
+          <div className={styles.globalBannerLabels}>
+            <div className={styles.globalBannerTitle}>
+              💼 Fund Costs & Tax Settings
+            </div>
+            <div className={styles.globalBannerDescription}>
+              These settings apply across all calculators. Adjust to see real
+              post-fee, post-tax returns.
+            </div>
+          </div>
+
+          <div className={styles.globalBannerInputs}>
+            {/* Expense Ratio */}
+            <TaxInputBox
+              title="💼 Expense Ratio"
+              id="global-er"
+              value={expenseRatio}
+              min={0}
+              max={3}
+              step={0.05}
+              unit="%/yr"
+              buttons={[
+                { label: "Direct", value: 0.1 },
+                { label: "Regular", value: 1.0 },
+                { label: "2.5%", value: 2.5 },
+              ]}
+              onInput={setExpenseRatio}
+              onButtonClick={setExpenseRatio}
+              borderColor="#fcd34d"
+              bgColor="#fffbeb"
+              textColor="#92400e"
+            />
+            {/* LTCG Tax */}
+            <TaxInputBox
+              title="🏆 LTCG Tax"
+              subtitle="Held > 1 year · ₹1.25L exempt"
+              id="global-ltcg"
+              value={ltcgTax}
+              min={0}
+              max={30}
+              step={0.5}
+              unit="%"
+              buttons={[
+                { label: "Old: 10%", value: 10 },
+                { label: "New: 12.5%", value: 12.5 },
+              ]}
+              onInput={setLtcgTax}
+              onButtonClick={setLtcgTax}
+              borderColor="#86efac"
+              bgColor="#f0fdf4"
+              textColor="#166534"
+            />
+          </div>
+          {/* Info Row */}
+          <div className={styles.infoRow}>
+            <div className={styles.infoText}>
+              <strong>STCG:</strong> Equity gains if sold within 12 months —
+              taxed at flat 20% (Budget 2024)
+            </div>
+            <div className={styles.infoText}>
+              <strong>LTCG:</strong> Equity gains above ₹1.25L/yr if held 12+
+              months — taxed at 12.5% (Budget 2024)
+            </div>
+            <div className={styles.infoText}>
+              <strong>Expense Ratio:</strong> Deducted from gross returns. FD vs
+              MF and Step-Up comparisons use these values.
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Scrollable tab bar */}
       <div className={styles.calcNavScroll}>
@@ -2081,7 +2321,7 @@ export default function Calculator() {
         <div className={styles.calcCard}>
           <h3 className={styles.calcTitle}>{cfg.title}</h3>
           <p className={styles.calcDesc}>{cfg.desc}</p>
-          <Comp key={active} />
+          <Comp key={active} expenseRatio={expenseRatio} ltcgTax={ltcgTax} />
         </div>
       </div>
     </section>

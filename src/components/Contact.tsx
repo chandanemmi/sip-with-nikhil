@@ -27,7 +27,7 @@ export default function Contact() {
         </div>
         <div className="contact-item">
           <div className="contact-item-label">Insurance</div>
-          <div className="contact-item-val">Aditya Birla Insurance</div>
+          <div className="contact-item-val">HDFC Life</div>
         </div>
       </div>
       <div>

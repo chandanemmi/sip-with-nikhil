@@ -78,6 +78,94 @@ const mutualFunds = [
       { period: "5Y", value: 15.9 },
     ],
   },
+  // Missing funds added below
+  {
+    id: 7,
+    category: "equity",
+    badge: "Equity · Large Cap",
+    name: "HDFC Top 100 Fund",
+    risk: "low",
+    returns: [
+      { period: "1Y", value: 15.1 },
+      { period: "3Y", value: 17.4 },
+      { period: "5Y", value: 17.9 },
+    ],
+  },
+  {
+    id: 8,
+    category: "equity",
+    badge: "Equity · Index",
+    name: "UTI Nifty 50 Index Fund",
+    risk: "low",
+    returns: [
+      { period: "1Y", value: 13.8 },
+      { period: "3Y", value: 15.9 },
+      { period: "5Y", value: 16.4 },
+    ],
+  },
+  {
+    id: 9,
+    category: "equity",
+    badge: "Equity · Small Cap",
+    name: "SBI Small Cap Fund",
+    risk: "high",
+    returns: [
+      { period: "1Y", value: 22.4 },
+      { period: "3Y", value: 28.1 },
+      { period: "5Y", value: 31.5 },
+    ],
+    tag: "⏱ Best for 7–10+ year horizon",
+  },
+  {
+    id: 10,
+    category: "equity",
+    badge: "Equity · Small Cap",
+    name: "Axis Small Cap Fund",
+    risk: "high",
+    returns: [
+      { period: "1Y", value: 21.8 },
+      { period: "3Y", value: 26.9 },
+      { period: "5Y", value: 29.4 },
+    ],
+    tag: "⏱ Best for 7–10+ year horizon",
+  },
+  {
+    id: 11,
+    category: "elss",
+    badge: "ELSS · Tax Saving",
+    name: "Canara Robeco Equity Tax Saver",
+    risk: "medium",
+    returns: [
+      { period: "1Y", value: 16.3 },
+      { period: "3Y", value: 18.7 },
+      { period: "5Y", value: 21.4 },
+    ],
+    tag: "💰 Save up to ₹46,800 tax under Sec 80C",
+  },
+  {
+    id: 12,
+    category: "debt",
+    badge: "Debt · Banking & PSU",
+    name: "Axis Banking & PSU Debt Fund",
+    risk: "low",
+    returns: [
+      { period: "1Y", value: 7.6 },
+      { period: "3Y", value: 7.1 },
+      { period: "5Y", value: 7.4 },
+    ],
+  },
+  {
+    id: 13,
+    category: "hybrid",
+    badge: "Hybrid · Equity Hybrid",
+    name: "SBI Equity Hybrid Fund",
+    risk: "medium",
+    returns: [
+      { period: "1Y", value: 14.8 },
+      { period: "3Y", value: 16.2 },
+      { period: "5Y", value: 17.4 },
+    ],
+  },
 ];
 
 const bonds = [

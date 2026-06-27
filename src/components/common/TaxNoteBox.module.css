@@ -1,0 +1,21 @@
+.taxNoteBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.noteItem {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #e5e7eb; /* Light gray border */
+  border-radius: 8px;
+  font-size: 13px;
+  color: #374151; /* Dark gray text */
+  background: rgb(237, 205, 165); /* Light background */
+  line-height: 1.5;
+}
+.ltcgNote {
+  background: #e6f4ea; /* Light green background */
+  border: 1px solid #a7d7c5; /* Green border */
+}

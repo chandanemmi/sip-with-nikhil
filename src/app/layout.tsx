@@ -6,15 +6,19 @@ export const metadata: Metadata = {
   title: "Nikhil Fredricks | SIP & Mutual Fund Advisor in Bengaluru",
   description:
     "Plan your SIP, lumpsum, retirement, and tax-saving investments with Nikhil Fredricks — AMFI-registered mutual fund distributor (ARN-315319) in Bengaluru. Free calculators and personalized advice.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/apple-icon.png",
+  },
   keywords: [
     "SIP with Nikhil",
     "Nikhil Fredricks mutual fund",
-    "SIP advisor Bengaluru",
-    "mutual fund distributor Bengaluru",
+    "SIP advisor north karnataka",
+    "mutual fund distributor north karnataka",
     "ARN-315319",
     "SIP calculator India",
-    "ELSS tax saving Bengaluru",
-    "retirement planning Bengaluru",
+    "ELSS tax saving north karnataka",
+    "retirement planning north karnataka",
   ],
   authors: [{ name: "Nikhil Fredricks" }],
   creator: "Nikhil Fredricks",

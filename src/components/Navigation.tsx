@@ -8,7 +8,7 @@ export default function Navigation() {
       </div>
       <div className="nav-right">
         <div className="nav-badge badge-green">NJ Wealth Partner</div>
-        <div className="nav-badge badge-red">Aditya Birla Insurance</div>
+        <div className="nav-badge badge-red">HDFC Life</div>
       </div>
     </nav>
   );

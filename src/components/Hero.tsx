@@ -27,7 +27,7 @@ export default function Hero() {
         </h1>
         <p>
           Expert mutual fund and insurance guidance tailored to your goals.
-          Trusted partner of NJ Wealth and Aditya Birla Insurance.
+          Trusted partner of NJ Wealth and HDFC life.
         </p>
         <div
           style={{
