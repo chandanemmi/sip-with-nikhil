@@ -1,0 +1,1 @@
+/* notification panel removed */openNotifPanel=function(){};closeNotifPanel=function(){};nRenderList=function(){};nLoadSettingsUI=function(){};nShowToast=function(){};nAdd=function(){};

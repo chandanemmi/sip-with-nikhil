@@ -1,22 +1,17 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import Calculator from "@/components/Calculator";
-import Contact from "@/components/Contact";
-import Products from "@/components/Products";
+import fs from "node:fs";
+import path from "node:path";
+import SiteScripts from "@/components/SiteScripts";
+
+export const dynamic = "force-static";
+
+// Page markup generated from source/site.html (see tools/port_html.py).
+const html = fs.readFileSync(path.join(process.cwd(), "src", "content", "body.html"), "utf8");
 
 export default function Home() {
   return (
-    <div className="page">
-      <Navigation />
-      <Hero />
-      <Products />
-
-      <section id="calculators">
-        <Calculator />
-      </section>
-      <section id="contact">
-        <Contact />
-      </section>
-    </div>
+    <>
+      <div id="site-root" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
+      <SiteScripts />
+    </>
   );
 }
